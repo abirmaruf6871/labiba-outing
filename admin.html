@@ -114,7 +114,7 @@
 </head>
 <body>
   <div class="wrap">
-    <h1>Labiba's responses</h1>
+    <h1><span class="her-name">Labiba</span>'s responses</h1>
     <p class="sub">Live answers from the outing invite</p>
 
     <div class="bar">
@@ -135,17 +135,14 @@
     </div>
   </div>
 
+  <script src="person.js"></script>
   <script>
+    document.title = `${window.PERSON.name}'s Responses`;
     const params = new URLSearchParams(location.search);
     const keyInput = document.getElementById("key");
     const listEl = document.getElementById("list");
     keyInput.value = params.get("key") || localStorage.getItem("adminKey") || "";
-    const API_BASE = (() => {
-      const host = window.location.hostname;
-      if (host === "localhost" || host === "127.0.0.1") return "";
-      if (host.includes("github.io")) return "https://labiba-outing.vercel.app";
-      return "";
-    })();
+    const API_BASE = window.PERSON.apiBase;
 
     function key() {
       return keyInput.value.trim();

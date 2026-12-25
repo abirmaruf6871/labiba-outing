@@ -1,6 +1,9 @@
 const GIST_ID = process.env.GIST_ID || "8fd709c237749925282ffba6ae9aced0";
-const ADMIN_KEY = process.env.ADMIN_KEY || "labiba-admin";
+const PERSON = (process.env.PERSON || "labiba").toLowerCase();
+const ADMIN_KEY = process.env.ADMIN_KEY || `${PERSON}-admin`;
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
+// Labiba's answers predate per-person files and live in the original file.
+const FILE_NAME = PERSON === "labiba" ? "responses.json" : `responses-${PERSON}.json`;
 
 function cors(res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
@@ -13,13 +16,13 @@ async function readGist() {
     headers: {
       Accept: "application/vnd.github+json",
       Authorization: `Bearer ${GITHUB_TOKEN}`,
-      "User-Agent": "labiba-date-app"
+      "User-Agent": "outing-invite-app"
     }
   });
   if (!res.ok) throw new Error(`Gist read failed: ${res.status}`);
   const data = await res.json();
-  const file = data.files["responses.json"] || Object.values(data.files)[0];
-  return JSON.parse(file.content || "[]");
+  const file = data.files[FILE_NAME];
+  return file ? JSON.parse(file.content || "[]") : [];
 }
 
 async function writeGist(list) {
@@ -29,11 +32,11 @@ async function writeGist(list) {
       Accept: "application/vnd.github+json",
       Authorization: `Bearer ${GITHUB_TOKEN}`,
       "Content-Type": "application/json",
-      "User-Agent": "labiba-date-app"
+      "User-Agent": "outing-invite-app"
     },
     body: JSON.stringify({
       files: {
-        "responses.json": {
+        [FILE_NAME]: {
           content: JSON.stringify(list, null, 2)
         }
       }

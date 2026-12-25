@@ -20,7 +20,7 @@
     <!-- STEP 1 -->
     <section class="scene is-active" data-scene="ask">
       <p class="kicker">for you, only</p>
-      <h1 class="script">Would you like to go out with me, Labiba?</h1>
+      <h1 class="script">Would you like to go out with me, <span class="her-name">Labiba</span>?</h1>
       <p class="sub">Just one question. Please say yes.</p>
       <div class="btn-row" id="choice-row">
         <button class="btn yes" id="yes-btn" type="button">
@@ -39,7 +39,7 @@
     <section class="scene" data-scene="location">
       <p class="kicker">chapter two</p>
       <h2 class="script">What kind of outing are you feeling?</h2>
-      <p class="sub">Pick one, Labiba. I will follow.</p>
+      <p class="sub">Pick one, <span class="her-name">Labiba</span>. I will follow.</p>
       <div class="cards" id="locations"></div>
     </section>
 
@@ -102,6 +102,7 @@
       <ellipse cx="46" cy="42" rx="4" ry="2.2" fill="#e8b4b8" opacity="0.7"/>
     </svg>
   </div>
+  <script src="person.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
