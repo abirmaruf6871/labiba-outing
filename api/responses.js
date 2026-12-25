@@ -1,5 +1,5 @@
 const GIST_ID = process.env.GIST_ID || "8fd709c237749925282ffba6ae9aced0";
-const ADMIN_KEY = process.env.ADMIN_KEY || "nuha-admin";
+const ADMIN_KEY = process.env.ADMIN_KEY || "labiba-admin";
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
 
 function cors(res) {
@@ -13,7 +13,7 @@ async function readGist() {
     headers: {
       Accept: "application/vnd.github+json",
       Authorization: `Bearer ${GITHUB_TOKEN}`,
-      "User-Agent": "nuha-date-app"
+      "User-Agent": "labiba-date-app"
     }
   });
   if (!res.ok) throw new Error(`Gist read failed: ${res.status}`);
@@ -29,7 +29,7 @@ async function writeGist(list) {
       Accept: "application/vnd.github+json",
       Authorization: `Bearer ${GITHUB_TOKEN}`,
       "Content-Type": "application/json",
-      "User-Agent": "nuha-date-app"
+      "User-Agent": "labiba-date-app"
     },
     body: JSON.stringify({
       files: {
