@@ -185,7 +185,6 @@ noBtn.addEventListener("pointerdown", (event) => {
 noBtn.addEventListener("click", (event) => {
   event.preventDefault();
   event.stopPropagation();
-  fleeNo(event.clientX, event.clientY);
 });
 
 window.addEventListener("mousedown", () => {
