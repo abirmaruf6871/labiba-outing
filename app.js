@@ -23,7 +23,7 @@ const API_BASE = (() => {
   const host = window.location.hostname;
   if (host === "localhost" || host === "127.0.0.1") return "";
   // Live API (Vercel) — same origin after deploy; GitHub Pages uses this fallback
-  if (host.includes("github.io")) return "https://i-am-sorry-labiba.vercel.app";
+  if (host.includes("github.io")) return "https://labiba-outing.vercel.app";
   return "";
 })();
 
