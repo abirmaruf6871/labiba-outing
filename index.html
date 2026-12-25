@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A Little Date?</title>
+  <title>A Little Outing?</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet" />
@@ -20,7 +20,7 @@
     <!-- STEP 1 -->
     <section class="scene is-active" data-scene="ask">
       <p class="kicker">for you, only</p>
-      <h1 class="script">Would you like to go on a date, Labiba?</h1>
+      <h1 class="script">Would you like to go out with me, Labiba?</h1>
       <p class="sub">Just one question. Please say yes.</p>
       <div class="btn-row" id="choice-row">
         <button class="btn yes" id="yes-btn" type="button">
@@ -38,7 +38,7 @@
     <!-- STEP 2 -->
     <section class="scene" data-scene="location">
       <p class="kicker">chapter two</p>
-      <h2 class="script">What kind of date are you feeling?</h2>
+      <h2 class="script">What kind of outing are you feeling?</h2>
       <p class="sub">Pick one, Labiba. I will follow.</p>
       <div class="cards" id="locations"></div>
     </section>
@@ -46,12 +46,12 @@
     <!-- STEP 3 -->
     <section class="scene" data-scene="when">
       <p class="kicker">chapter three</p>
-      <h2 class="script">Pick a date &amp; time</h2>
-      <p class="sub" id="schedule-sub">For every kind of date — choose the day and the hour.</p>
+      <h2 class="script">Pick a day &amp; time</h2>
+      <p class="sub" id="schedule-sub">Wherever we go — choose the day and the hour.</p>
 
       <div class="schedule">
         <div class="schedule-block">
-          <p class="schedule-label">Date</p>
+          <p class="schedule-label">Day</p>
           <div class="chip-grid" id="date-options"></div>
         </div>
         <div class="schedule-block">
@@ -69,12 +69,12 @@
     <section class="scene" data-scene="letter">
       <div class="letter">
         <div class="seal">♥</div>
-        <p class="kicker">it's a date</p>
+        <p class="kicker">it's a plan</p>
         <h2 class="script">Our little plan</h2>
         <div class="plan">
           <p><span>With</span> you &amp; me</p>
           <p><span>Plan</span> <strong id="out-place">—</strong></p>
-          <p><span>Date</span> <strong id="out-date">—</strong></p>
+          <p><span>Day</span> <strong id="out-date">—</strong></p>
           <p><span>Time</span> <strong id="out-time">—</strong></p>
         </div>
         <p class="letter-note">Moonlight, a quiet song, and an evening for two.<br />I will be there. Wait for me.</p>

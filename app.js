@@ -1,7 +1,7 @@
 const locations = [
   { id: "rooftop", emoji: "🌃", title: "Restaurant Rooftop", text: "stars, skyline, a table for two" },
-  { id: "dinner", emoji: "🍽️", title: "Dinner Date", text: "good food, better company" },
-  { id: "cafe", emoji: "☕", title: "Cafe Date", text: "warm cups, slower hours" },
+  { id: "dinner", emoji: "🍽️", title: "Dinner Out", text: "good food, better company" },
+  { id: "cafe", emoji: "☕", title: "Cafe Hangout", text: "warm cups, slower hours" },
   { id: "road", emoji: "🚗", title: "Road Trip", text: "windows down, playlist up" },
   { id: "movie", emoji: "🎬", title: "Movie Night", text: "one ticket, two hearts" }
 ];
@@ -260,7 +260,7 @@ scheduleBtn.addEventListener("click", () => {
 document.getElementById("replay").addEventListener("click", () => {
   state.place = state.venue = state.date = state.time = state.when = null;
   document.querySelectorAll(".chip").forEach((chip) => chip.classList.remove("is-selected"));
-  scheduleSub.textContent = "For every kind of date — choose the day and the hour.";
+  scheduleSub.textContent = "Wherever we go — choose the day and the hour.";
   updateScheduleReady();
   noBtn.style.position = "absolute";
   noBtn.style.left = "calc(50% + 96px)";

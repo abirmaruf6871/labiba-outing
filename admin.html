@@ -115,7 +115,7 @@
 <body>
   <div class="wrap">
     <h1>Labiba's responses</h1>
-    <p class="sub">Live answers from the date invite</p>
+    <p class="sub">Live answers from the outing invite</p>
 
     <div class="bar">
       <input id="key" type="password" placeholder="Admin key" />
@@ -190,7 +190,7 @@
           const title = item.step === "yes"
             ? "She said YES ♥"
             : item.step === "plan"
-              ? "Full date plan"
+              ? "Full outing plan"
               : `Step: ${item.step}`;
           return `
             <article class="card">
@@ -200,7 +200,7 @@
               </div>
               <h3>${title}</h3>
               <p class="row"><strong>Plan:</strong> ${item.place || "—"}</p>
-              <p class="row"><strong>Date:</strong> ${item.date || "—"}</p>
+              <p class="row"><strong>Day:</strong> ${item.date || "—"}</p>
               <p class="row"><strong>Time:</strong> ${item.time || "—"}</p>
               <p class="row"><strong>When:</strong> ${item.when || "—"}</p>
             </article>
