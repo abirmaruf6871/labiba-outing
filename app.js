@@ -107,11 +107,12 @@ function burst(el) {
 const noBtn = document.getElementById("no-btn");
 const yesBtn = document.getElementById("yes-btn");
 
-function fleeNo() {
+function fleeNo(fromX, fromY) {
   const pad = 24;
   const maxX = window.innerWidth - noBtn.offsetWidth - pad;
   const maxY = window.innerHeight - noBtn.offsetHeight - pad;
   const yesRect = yesBtn.getBoundingClientRect();
+  const hasFrom = Number.isFinite(fromX) && Number.isFinite(fromY);
   let x;
   let y;
   let tries = 0;
@@ -120,12 +121,26 @@ function fleeNo() {
     y = pad + Math.random() * Math.max(40, maxY - pad);
     tries += 1;
   } while (
-    tries < 12 &&
-    Math.hypot(x - yesRect.left, y - yesRect.top) < 160
+    tries < 20 &&
+    (Math.hypot(x - yesRect.left, y - yesRect.top) < 160 ||
+      (hasFrom && Math.hypot(x + noBtn.offsetWidth / 2 - fromX, y + noBtn.offsetHeight / 2 - fromY) < 180))
   );
   noBtn.style.position = "fixed";
   noBtn.style.left = `${x}px`;
   noBtn.style.top = `${y}px`;
+}
+
+function askSceneActive() {
+  return document.querySelector('[data-scene="ask"]').classList.contains("is-active");
+}
+
+function dodgeIfNear(x, y, radius) {
+  if (!askSceneActive()) return false;
+  const rect = noBtn.getBoundingClientRect();
+  const dist = Math.hypot(x - (rect.left + rect.width / 2), y - (rect.top + rect.height / 2));
+  if (dist >= radius) return false;
+  fleeNo(x, y);
+  return true;
 }
 
 const panda = document.getElementById("panda");
@@ -146,23 +161,31 @@ followPanda();
 window.addEventListener("mousemove", (event) => {
   targetX = event.clientX;
   targetY = event.clientY;
-  if (!document.querySelector('[data-scene="ask"]').classList.contains("is-active")) return;
-  const rect = noBtn.getBoundingClientRect();
-  const cx = rect.left + rect.width / 2;
-  const cy = rect.top + rect.height / 2;
-  const dist = Math.hypot(event.clientX - cx, event.clientY - cy);
-  if (dist < 120) fleeNo();
+  dodgeIfNear(event.clientX, event.clientY, 120);
 });
+
+// iOS Safari doesn't reliably emit mousemove for taps, so touches are handled directly.
+document.addEventListener("touchstart", (event) => {
+  const touch = event.touches[0];
+  if (!touch) return;
+  if (noBtn.contains(event.target)) {
+    event.preventDefault();
+    fleeNo(touch.clientX, touch.clientY);
+    return;
+  }
+  dodgeIfNear(touch.clientX, touch.clientY, 110);
+}, { passive: false });
 
 noBtn.addEventListener("pointerdown", (event) => {
   event.preventDefault();
   event.stopPropagation();
-  fleeNo();
+  fleeNo(event.clientX, event.clientY);
 });
 
 noBtn.addEventListener("click", (event) => {
   event.preventDefault();
   event.stopPropagation();
+  fleeNo(event.clientX, event.clientY);
 });
 
 window.addEventListener("mousedown", () => {

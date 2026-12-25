@@ -205,7 +205,10 @@ body {
   background: rgba(42, 18, 28, 0.7);
   border: 1px solid rgba(184, 154, 163, 0.28);
   color: var(--mute);
-  pointer-events: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
   transition: left 0.28s cubic-bezier(0.22, 1, 0.36, 1), top 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   z-index: 5;
 }
